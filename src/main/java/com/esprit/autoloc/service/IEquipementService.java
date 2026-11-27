@@ -6,5 +6,6 @@ public interface IEquipementService {
     Equipement ajouterEquipement(Equipement equipement);
     List<Equipement> afficherTousLesEquipements();
     Equipement afficherEquipementParId(Long id);
+    Equipement modifierEquipement(Long id, Equipement equipementDetails);
     void supprimerEquipement(Long id);
 }
