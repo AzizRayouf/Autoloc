@@ -1,13 +1,17 @@
-package com.esprit.autoloc.Web.Controller.DTO;
+package com.esprit.autoloc.Web.Controller;
 
+import com.esprit.autoloc.domain.CategorieVehicule;
 import com.esprit.autoloc.domain.Vehicule;
 import com.esprit.autoloc.Web.Controller.DTO.VehiculeDto;
+import com.esprit.autoloc.Web.Controller.DTO.VehiculeRequestDto;
 import com.esprit.autoloc.service.IVehiculeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Tag(name = "Vehicule", description = "Gestion des véhicules")
@@ -108,5 +112,36 @@ public class VehiculeRestController {
     @GetMapping("/{id}/dto")
     public VehiculeDto getVehiculeDtoById(@PathVariable Long id) {
         return vehiculeService.getVehiculeDtoById(id);
+    }
+
+    // --- ATELIER 9 : VALIDATION DTO + KEYWORDS & JPQL ---
+
+    @Operation(summary = "Ajouter un véhicule (via RequestDTO avec validation)")
+    @PostMapping("/dto")
+    public Vehicule createVehicle(@Valid @RequestBody VehiculeRequestDto vehiculeRequestDto) {
+        return vehiculeService.create(vehiculeRequestDto);
+    }
+
+    @Operation(summary = "Filtrer par catégorie")
+    @GetMapping("/categorie/{categorie}")
+    public List<Vehicule> getVehiculeByCategorie(@PathVariable CategorieVehicule categorie) {
+        return vehiculeService.getVehiculeByCategorie(categorie);
+    }
+
+    @Operation(summary = "Filtrer par catégorie et tarif journalier")
+    @GetMapping("/categorie/{categorie}/{min}/{max}")
+    public List<Vehicule> getVehiculeByCategorieAndTarifJournalier(
+            @PathVariable CategorieVehicule categorie,
+            @PathVariable BigDecimal min,
+            @PathVariable BigDecimal max) {
+        return vehiculeService.getVehiculeByCategorieAndTarifJournalier(categorie, min, max);
+    }
+
+    @Operation(summary = "Filtrer par catégorie et nom d'agence (JPQL)")
+    @GetMapping("/categorie/{categorie}/{nomAgence}")
+    public List<Vehicule> getVehiculeByCategorieAndAgenceName(
+            @PathVariable CategorieVehicule categorie,
+            @PathVariable String nomAgence) {
+        return vehiculeService.getVehiculeByCategorieAndAgenceName(categorie, nomAgence);
     }
 }

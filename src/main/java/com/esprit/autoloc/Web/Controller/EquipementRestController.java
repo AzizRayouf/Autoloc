@@ -1,4 +1,4 @@
-package com.esprit.autoloc.Web.Controller.DTO;
+package com.esprit.autoloc.Web.Controller;
 
 import com.esprit.autoloc.domain.Equipement;
 import com.esprit.autoloc.service.IEquipementService;

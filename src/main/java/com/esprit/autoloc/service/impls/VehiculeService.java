@@ -1,8 +1,7 @@
 package com.esprit.autoloc.service.impls;
 
-import com.esprit.autoloc.domain.Agence;
-import com.esprit.autoloc.domain.Equipement;
-import com.esprit.autoloc.domain.Vehicule;
+import com.esprit.autoloc.Web.Controller.DTO.VehiculeRequestDto;
+import com.esprit.autoloc.domain.*;
 import com.esprit.autoloc.Web.Controller.DTO.VehiculeDto;
 import com.esprit.autoloc.Web.Controller.DTO.VehiculeMapper;
 import com.esprit.autoloc.repository.IAgenceRepository;
@@ -15,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -165,5 +165,28 @@ public class VehiculeService implements IVehiculeService {
         Vehicule vehicule = vehiculeRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Véhicule introuvable"));
         return vehiculeMapper.toDto(vehicule);
+    }
+
+    @Override
+    public Vehicule create(VehiculeRequestDto vehiculeRequestDto) {
+        Vehicule vehicule = vehiculeMapper.toEntity(vehiculeRequestDto);
+        vehicule.setStatut(StatutVehicule.DISPONIBLE); // Statut mis par défaut !
+        return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculeByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculeByCategorieAndTarifJournalier(CategorieVehicule categorie, BigDecimal min, BigDecimal max) {
+        return vehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, min, max);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculeByCategorieAndAgenceName(CategorieVehicule categorie, String nomAgence) {
+        // Appel de la méthode @Query JPQL
+        return vehiculeRepository.findByCategorieAndAgenceNameWithQuery(categorie, nomAgence);
     }
 }
