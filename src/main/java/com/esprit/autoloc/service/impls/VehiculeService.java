@@ -9,15 +9,17 @@ import com.esprit.autoloc.repository.IEquipementRepository;
 import com.esprit.autoloc.repository.IVehiculeRepository;
 import com.esprit.autoloc.service.IVehiculeService;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
+import org.springframework.scheduling.annotation.Scheduled;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+@Slf4j
 @Service
 @AllArgsConstructor
 public class VehiculeService implements IVehiculeService {
@@ -189,4 +191,10 @@ public class VehiculeService implements IVehiculeService {
         // Appel de la méthode @Query JPQL
         return vehiculeRepository.findByCategorieAndAgenceNameWithQuery(categorie, nomAgence);
     }
+    @Override
+    @Scheduled(fixedRate = 15000) // Se lance toutes les 15 secondes
+    public void alert() {
+        log.info("alert");
+    }
+
 }

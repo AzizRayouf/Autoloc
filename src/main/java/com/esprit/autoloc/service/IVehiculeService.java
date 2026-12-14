@@ -34,4 +34,6 @@ public interface IVehiculeService {
     List<Vehicule> getVehiculeByCategorie(CategorieVehicule categorie);
     List<Vehicule> getVehiculeByCategorieAndTarifJournalier(CategorieVehicule categorie, BigDecimal min, BigDecimal max);
     List<Vehicule> getVehiculeByCategorieAndAgenceName(CategorieVehicule categorie, String nomAgence);
+
+    void alert();
 }
